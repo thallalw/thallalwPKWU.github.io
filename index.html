@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TaDaRaf Store - Premium Custom Keychains</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #10b981; 
+            --primary-dark: #059669;
+            --bg-body: #0f172a; 
+            --bg-card: #1e293b;
+            --bg-section: #111827;
+            --bg-nav: rgba(15, 23, 42, 0.95);
+            --bg-input: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header & Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--bg-nav);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6rem; font-weight: 700; text-decoration: none; color: var(--text-main); }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+        .btn-nav-pesan {
+            background: var(--primary); color: white; border: none; padding: 10px 20px; 
+            border-radius: 6px; cursor: pointer; font-weight: 600; transition: var(--transition);
+        }
+        .btn-nav-pesan:active, .btn-nav-pesan:hover { background: var(--primary-dark); }
+
+        /* Hero Section */
+        .hero { padding: 80px 0 60px; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+
+        .preview-box { background: var(--bg-card); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); text-align: center; }
+        #main-display { width: 100%; max-width: 350px; border-radius: 8px; margin-bottom: 20px; transition: opacity 0.3s ease; }
+
+        .thumb-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .thumb { cursor: pointer; border: 2px solid transparent; border-radius: 6px; overflow: hidden; aspect-ratio: 1/1; background: var(--bg-input); transition: var(--transition); }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .thumb.active { border-color: var(--primary); transform: scale(1.05); }
+
+        /* Testimonial Section */
+        .testimoni-section { padding: 80px 0; background: #0f172a; color: #f5f8fd; text-align: center; }
+        .testimoni-header { margin-bottom: 40px; }
+        .testimoni-header h2 { font-size: 2.2rem; margin-bottom: 10px; font-weight: 700; color: #f5f8fd; }
+        .testimoni-header p { color: #64748b; font-size: 1rem; }
+
+        .testimonial-wrapper { display: flex; align-items: center; justify-content: center; gap: 20px; max-width: 850px; margin: 0 auto; }
+
+        .nav-btn {
+            background: #ffffff; color: #333; border: none; width: 45px; height: 45px; border-radius: 50%;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: var(--transition);
+        }
+        .nav-btn:active, .nav-btn:hover { background: #f1f5f9; transform: scale(1.05); }
+
+        .testimonial-card {
+            background: #ffffff; padding: 50px 40px; border-radius: 20px; flex: 1;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06); border: 1px solid #f1f5f9;
+        }
+
+        .quote-icon { font-size: 3rem; color: #f1f5f9; margin-bottom: 15px; }
+        .stars { color: #fbbf24; margin-bottom: 20px; font-size: 1.4rem; letter-spacing: 2px; }
+        .testi-text { font-size: 1.2rem; font-style: italic; margin-bottom: 25px; color: #475569; font-weight: 500; }
+        .testi-author { font-weight: 700; font-size: 1.1rem; color: #1e293b; margin-bottom: 5px; }
+        .testi-role { color: var(--primary); font-size: 0.9rem; font-weight: 600; }
+
+        .testi-dots { display: flex; justify-content: center; gap: 8px; margin-top: 30px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; cursor: pointer; transition: var(--transition); }
+        .dot.active { background: var(--primary); transform: scale(1.2); }
+
+        /* Form Section */
+        .order-section { padding: 80px 0; background: var(--bg-section); }
+        .form-container { background: var(--bg-card); padding: 40px; border-radius: var(--radius); border: 1px solid var(--border); max-width: 900px; margin: 0 auto; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .input-field { margin-bottom: 20px; position: relative; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
+        
+        input[type="text"], textarea {
+            width: 100%; padding: 14px; background: var(--bg-input); border: 1px solid var(--border);
+            border-radius: 8px; color: white; font-family: inherit; font-size: 0.95rem;
+            appearance: none; 
+        }
+        input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+        /* Custom Dropdown (Model Laci) untuk Admin */
+        .custom-select-wrapper { position: relative; width: 100%; }
+        .custom-select {
+            width: 100%; padding: 14px 15px; background: var(--bg-input); border: 1px solid var(--border);
+            border-radius: 8px; color: white; font-family: inherit; font-size: 0.95rem;
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+            transition: var(--transition);
+        }
+        .custom-select:active, .custom-select.active { border-color: var(--primary); }
+        .custom-select i { transition: transform 0.3s ease; }
+        .custom-select.active i { transform: rotate(180deg); color: var(--primary); }
+        
+        .custom-options {
+            position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: 8px; margin-top: 8px;
+            z-index: 10; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .custom-options.show {
+            max-height: 250px; opacity: 1; visibility: visible; padding: 5px 0;
+        }
+        .custom-option {
+            padding: 12px 15px; cursor: pointer; transition: var(--transition);
+            color: var(--text-main); font-size: 0.95rem; display: flex; align-items: center; gap: 10px;
+        }
+        .custom-option:active, .custom-option:hover {
+            background: rgba(16, 185, 129, 0.1); color: var(--primary);
+        }
+        .custom-option i { font-size: 0.8rem; color: var(--primary); opacity: 0; }
+        .custom-option.selected i { opacity: 1; }
+
+        /* Custom Quantity Control CSS */
+        .model-select-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .product-card {
+            background: var(--bg-input); padding: 12px 15px; border-radius: 8px; border: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--transition);
+        }
+        .product-card:active, .product-card:hover { border-color: var(--primary); }
+        .product-card.has-item { border-color: var(--primary); background: rgba(16, 185, 129, 0.1); }
+        
+        .product-info { display: flex; flex-direction: column; gap: 4px;}
+        .product-name { font-weight: 600; font-size: 0.95rem; }
+        .product-price { color: var(--primary); font-size: 0.85rem; font-weight: 600; }
+
+        .qty-control { display: flex; align-items: center; gap: 10px; background: var(--bg-body); padding: 4px; border-radius: 8px; }
+        .qty-btn { 
+            background: var(--border); color: white; border: none; width: 32px; height: 32px; 
+            border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: center; transition: var(--transition);
+        }
+        .qty-btn:active, .qty-btn:hover { background: var(--primary); }
+        .qty-input { 
+            width: 30px; text-align: center; background: transparent; border: none; 
+            color: white; font-weight: bold; font-size: 1rem; padding: 0; 
+            appearance: none; -moz-appearance: textfield; pointer-events: none;
+        }
+        .qty-input::-webkit-outer-spin-button, .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        .total-section {
+            margin-top: 25px; padding-top: 20px; border-top: 1px dashed var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .total-label { font-size: 1.1rem; font-weight: 600; }
+        .total-price { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+        .btn-submit {
+            width: 100%; padding: 16px; background: var(--primary); color: white; border: none;
+            border-radius: 50px; font-weight: 600; font-size: 1rem; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; gap: 10px; margin-top: 25px; transition: var(--transition);
+        }
+        .btn-submit:active, .btn-submit:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* Footer */
+        footer { background: #18181b; padding: 60px 0 20px; border-top: 1px solid var(--border); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+        .footer-logo { font-size: 1.8rem; font-weight: 800; color: white; margin-bottom: 15px; display: inline-block; text-decoration: none;}
+        .footer-logo span { color: var(--primary); }
+        .footer-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+        
+        .social-icons { display: flex; gap: 12px; }
+        .social-icons a {
+            display: flex; align-items: center; justify-content: center; width: 35px; height: 35px;
+            background: var(--bg-input); color: white; border-radius: 50%; text-decoration: none; transition: var(--transition);
+        }
+        .social-icons a:active, .social-icons a:hover { background: var(--primary); transform: scale(1.1); }
+
+        .footer-col h3 { color: white; font-size: 1.1rem; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+        .footer-col ul li a:active, .footer-col ul li a:hover { color: var(--primary); }
+        
+        .footer-contact li { display: flex; gap: 10px; align-items: center; color: var(--text-muted); margin-bottom: 15px; }
+        .footer-contact li i { color: var(--primary); font-size: 1.1rem; width: 20px; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Floating WA */
+        .floating-wa {
+            position: fixed; bottom: 30px; right: 30px; background-color: #25D366; color: white;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 35px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000; transition: var(--transition); text-decoration: none;
+        }
+        .floating-wa:active, .floating-wa:hover { transform: scale(1.1); }
+
+        /* Responsiveness */
+        @media (max-width: 900px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 768px) {
+            .hero { padding: 40px 0; }
+            .hero-content h1 { font-size: 2rem !important; }
+            .hero-grid, .form-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-content { display: flex; flex-direction: column; align-items: center; }
+            .preview-box { max-width: 100%; margin: 0 auto; }
+            .testimonial-card { padding: 30px 20px; }
+            .testi-text { font-size: 1rem; }
+            .nav-btn { width: 35px; height: 35px; font-size: 1rem; }
+            .form-container { padding: 25px 20px; text-align: left; }
+            .btn-submit { margin: 20px auto; width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .social-icons, .footer-contact li { justify-content: center; }
+            .floating-wa { bottom: max(20px, env(safe-area-inset-bottom)); right: 20px; width: 55px; height: 55px; font-size: 30px; }
+        }
+    </style>
+</head>
+<body id="beranda">
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#beranda" class="logo">TaDaRaf <span>Store</span></a>
+                <div class="nav-links">
+                    <a href="#beranda" class="active">Beranda</a>
+                    <a href="#produk">Produk</a>
+                    <a href="#testimoni">Testimoni</a>
+                    <a href="#pesan">Pesan</a>
+                </div>
+                <button onclick="location.href='#pesan'" class="btn-nav-pesan">PESAN SEKARANG</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="produk">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="preview-box">
+                    <img id="main-display" src="0.png" alt="Keychain Preview">
+                    <div class="thumb-nav">
+                        <div class="thumb active" onclick="previewModel(0)"><img src="0.png" alt="Model 1"></div>
+                        <div class="thumb" onclick="previewModel(1)"><img src="1.png" alt="Model 2"></div>
+                        <div class="thumb" onclick="previewModel(2)"><img src="2.png" alt="Model 3"></div>
+                        <div class="thumb" onclick="previewModel(3)"><img src="3.jpg" alt="Model 4"></div>
+                    </div>
+                </div>
+
+                <div class="hero-content">
+                    <h1 style="font-size: 2.5rem; line-height: 1.2; margin-bottom: 20px;">Premium Acrylic Keychain Edition</h1>
+                    <p style="color: var(--text-muted); margin-bottom: 25px;">Koleksi gantungan kunci akrilik eksklusif dari TaDaRaf Store. Tersedia dalam 4 desain katalog pilihan terbaik kami.</p>
+                    
+                    <div style="margin-bottom: 30px;">
+                        <span style="font-size: 2.2rem; font-weight: 700; color: var(--primary);">Rp 8.000</span>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">*Harga per pcs (Katalog Standar)</p>
+                    </div>
+
+                    <a href="#pesan" class="btn-submit" style="text-decoration: none; max-width: 280px;">
+                        Mulai Memesan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni" class="testimoni-section">
+        <div class="container">
+            <div class="testimoni-header">
+                <h2>Testimoni Pelanggan</h2>
+                <p>Lihat apa kata mereka yang sudah membeli keychain dari kami</p>
+            </div>
+            <div class="testimonial-wrapper">
+                <button class="nav-btn" onclick="prevTesti()"><i class="fas fa-chevron-left"></i></button>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testi-text" id="testi-text">"Kualitasnya sangat bagus sangat good"</p>
+                    <h4 class="testi-author" id="testi-author">Someone</h4>
+                    <p class="testi-role" id="testi-role">Pelanggan Baru</p>
+                </div>
+                <button class="nav-btn" onclick="nextTesti()"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="testi-dots" id="testi-dots"></div>
+        </div>
+    </section>
+
+    <section class="order-section" id="pesan">
+        <div class="container">
+            <div class="form-container">
+                <h2 style="text-align: center; margin-bottom: 35px;">Formulir Pemesanan</h2>
+                <form id="orderForm">
+                    <div class="form-grid">
+                        <div class="form-left">
+                            <div class="input-field">
+                                <label>Nama Lengkap</label>
+                                <input type="text" id="nama" placeholder="Nama penerima" required>
+                            </div>
+                            
+                            <div class="input-field">
+                                <label>Pilih Admin / Penjual</label>
+                                <div class="custom-select-wrapper">
+                                    <div class="custom-select" id="admin-select" onclick="toggleAdminDropdown()">
+                                        <span id="selected-admin">Admin Atalla</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div class="custom-options" id="admin-options">
+                                        <div class="custom-option selected" onclick="selectAdmin('6285692139405', 'Admin Atalla', this)">
+                                            <i class="fas fa-check"></i> Admin Atalla
+                                        </div>
+                                        <div class="custom-option" onclick="selectAdmin('6281319141854', 'Admin Daru', this)">
+                                            <i class="fas fa-check"></i> Admin Daru
+                                        </div>
+                                        <div class="custom-option" onclick="selectAdmin('628991586856', 'Admin Raffi', this)">
+                                            <i class="fas fa-check"></i> Admin Raffi
+                                        </div>
+                                    </div>
+                                    <input type="hidden" id="admin-penjual" value="6285692139405" required>
+                                </div>
+                            </div>
+
+                            <div class="input-field">
+                                <label>Alamat Pengiriman <br><span style="font-size: 0.8rem; color: var(--primary);">*Disarankan COD (cash on delivery) di sekolah</span></label>
+                                <textarea id="alamat" rows="4" placeholder="Ketik 'COD di sekolah' atau masukkan alamat tujuan..." required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-right">
+                            <label style="margin-bottom: 15px;">Pilih Model & Jumlah <br><span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 400;">Bisa beli lebih dari 1 model sekaligus</span></label>
+                            
+                            <div class="model-select-list">
+                                <div class="product-card" id="card-0" onclick="previewModel(0)">
+                                    <div class="product-info">
+                                        <span class="product-name">Furina Keychain</span>
+                                        <span class="product-price">Rp 8.000</span>
+                                    </div>
+                                    <div class="qty-control" onclick="event.stopPropagation()">
+                                        <button type="button" class="qty-btn" onclick="updateQty(0, -1)"><i class="fas fa-minus"></i></button>
+                                        <input type="number" id="qty-0" class="qty-input" value="0" readonly>
+                                        <button type="button" class="qty-btn" onclick="updateQty(0, 1)"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="product-card" id="card-1" onclick="previewModel(1)">
+                                    <div class="product-info">
+                                        <span class="product-name">Anya Keychain</span>
+                                        <span class="product-price">Rp 8.000</span>
+                                    </div>
+                                    <div class="qty-control" onclick="event.stopPropagation()">
+                                        <button type="button" class="qty-btn" onclick="updateQty(1, -1)"><i class="fas fa-minus"></i></button>
+                                        <input type="number" id="qty-1" class="qty-input" value="0" readonly>
+                                        <button type="button" class="qty-btn" onclick="updateQty(1, 1)"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="product-card" id="card-2" onclick="previewModel(2)">
+                                    <div class="product-info">
+                                        <span class="product-name">Arlecchino Keychain</span>
+                                        <span class="product-price">Rp 8.000</span>
+                                    </div>
+                                    <div class="qty-control" onclick="event.stopPropagation()">
+                                        <button type="button" class="qty-btn" onclick="updateQty(2, -1)"><i class="fas fa-minus"></i></button>
+                                        <input type="number" id="qty-2" class="qty-input" value="0" readonly>
+                                        <button type="button" class="qty-btn" onclick="updateQty(2, 1)"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="product-card" id="card-3" onclick="previewModel(3)">
+                                    <div class="product-info">
+                                        <span class="product-name">Vergil Keychain</span>
+                                        <span class="product-price">Rp 8.000</span>
+                                    </div>
+                                    <div class="qty-control" onclick="event.stopPropagation()">
+                                        <button type="button" class="qty-btn" onclick="updateQty(3, -1)"><i class="fas fa-minus"></i></button>
+                                        <input type="number" id="qty-3" class="qty-input" value="0" readonly>
+                                        <button type="button" class="qty-btn" onclick="updateQty(3, 1)"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="total-section">
+                                <span class="total-label">Total Pembayaran</span>
+                                <span class="total-price" id="form-total">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">TaDaRaf <span>Store</span></a>
+                    <p class="footer-desc">Toko keychain premium dengan kualitas terbaik dan layanan pelanggan yang ramah.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Hubungi Kami</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone-alt"></i> 0856-9213-9405</li>
+                        <li><i class="fab fa-whatsapp"></i> 0856-9213-9405</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 TaDaRaf Store. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6285692139405" class="floating-wa" target="_blank" title="Hubungi Kami">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // === LOGIKA CUSTOM DROPDOWN LACI ADMIN ===
+        function toggleAdminDropdown() {
+            const select = document.getElementById('admin-select');
+            const options = document.getElementById('admin-options');
+            select.classList.toggle('active');
+            options.classList.toggle('show');
+        }
+
+        function selectAdmin(value, text, element) {
+            // Update Text & Hidden Input
+            document.getElementById('selected-admin').innerText = text;
+            document.getElementById('admin-penjual').value = value;
+            
+            // Ubah tanda centang (check icon)
+            const allOptions = document.querySelectorAll('.custom-option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+
+            // Tutup dropdown
+            toggleAdminDropdown();
+        }
+
+        // Tutup laci otomatis kalau user nge-klik di luar form admin
+        document.addEventListener('click', function(e) {
+            const wrapper = document.querySelector('.custom-select-wrapper');
+            const select = document.getElementById('admin-select');
+            const options = document.getElementById('admin-options');
+            
+            if (!wrapper.contains(e.target) && options.classList.contains('show')) {
+                select.classList.remove('active');
+                options.classList.remove('show');
+            }
+        });
+
+        // === LOGIKA MULTIPLE ITEM & KALKULASI HARGA ===
+        const images = ["0.png", "1.png", "2.png", "3.jpg"];
+        const modelNames = ["Furina Keychain", "Anya Keychain", "Arlecchino Keychain", "Vergil Keychain"];
+        const itemPrice = 8000;
+        let quantities = [0, 0, 0, 0];
+        
+        const mainDisplay = document.getElementById('main-display');
+
+        function previewModel(index) {
+            mainDisplay.style.opacity = '0';
+            setTimeout(() => {
+                mainDisplay.src = images[index];
+                mainDisplay.style.opacity = '1';
+            }, 200);
+
+            const thumbs = document.querySelectorAll('.thumb');
+            thumbs.forEach(t => t.classList.remove('active'));
+            thumbs[index].classList.add('active');
+        }
+
+        function updateQty(index, change) {
+            let currentQty = quantities[index];
+            let newQty = currentQty + change;
+            if (newQty < 0) newQty = 0; 
+            
+            quantities[index] = newQty;
+            document.getElementById(`qty-${index}`).value = newQty;
+
+            const card = document.getElementById(`card-${index}`);
+            if (newQty > 0) {
+                card.classList.add('has-item');
+            } else {
+                card.classList.remove('has-item');
+            }
+
+            calculateTotal();
+            previewModel(index); 
+        }
+
+        function calculateTotal() {
+            let totalQty = quantities.reduce((a, b) => a + b, 0);
+            let totalPrice = totalQty * itemPrice;
+            document.getElementById('form-total').innerText = 'Rp ' + totalPrice.toLocaleString('id-ID');
+            return totalPrice;
+        }
+
+        // === SUBMIT ORDER VIA WA ===
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const totalPrice = calculateTotal();
+            if (totalPrice === 0) {
+                alert("Silakan pilih minimal 1 model produk terlebih dahulu!");
+                return;
+            }
+
+            const nama = document.getElementById('nama').value;
+            const alamat = document.getElementById('alamat').value;
+            // Diambil dari input hidden custom dropdown
+            const adminNumber = document.getElementById('admin-penjual').value; 
+            
+            let orderList = "";
+            let totalItems = 0;
+            for(let i = 0; i < quantities.length; i++) {
+                if(quantities[i] > 0) {
+                    orderList += `- ${modelNames[i]} (${quantities[i]} pcs)\n`;
+                    totalItems += quantities[i];
+                }
+            }
+            
+            const message = `*Halo Admin TaDaRaf Store!*\n\nSaya ingin memesan keychain dengan rincian berikut:\n\n*Nama:* ${nama}\n*Daftar Pesanan:*\n${orderList}\n*Total Item:* ${totalItems} pcs\n*Total Harga:* Rp ${totalPrice.toLocaleString('id-ID')}\n\n*Alamat / Lokasi COD:* \n${alamat}`;
+            
+            const waUrl = `https://wa.me/${adminNumber}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        });
+
+        // === LOGIKA TESTIMONI ===
+        const testimonials = [
+            { text: `"Kualitasnya sangat bagus sangat good"`, author: "Someone", role: "Pelanggan Baru" },
+            { text: `"Desain katalognya sangat keren, mantap pokonya. Bakal langganan terus."`, author: "Someone", role: "Pelanggan Setia" },
+            { text: `"Pesan buat COD di sekolah gampang banget, admin fast respon!"`, author: "Someone", role: "Pelanggan Baru" }
+        ];
+
+        let currentTesti = 0;
+        const testiText = document.getElementById('testi-text');
+        const testiAuthor = document.getElementById('testi-author');
+        const testiRole = document.getElementById('testi-role');
+        const dotsContainer = document.getElementById('testi-dots');
+
+        testimonials.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if(idx === 0) dot.classList.add('active');
+            dot.onclick = () => setTesti(idx);
+            dotsContainer.appendChild(dot);
+        });
+
+        function updateTestiUI() {
+            testiText.style.opacity = '0';
+            setTimeout(() => {
+                testiText.innerText = testimonials[currentTesti].text;
+                testiAuthor.innerText = testimonials[currentTesti].author;
+                testiRole.innerText = testimonials[currentTesti].role;
+                testiText.style.opacity = '1';
+            }, 200);
+            
+            document.querySelectorAll('.dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentTesti);
+            });
+        }
+
+        function nextTesti() { currentTesti = (currentTesti + 1) % testimonials.length; updateTestiUI(); }
+        function prevTesti() { currentTesti = (currentTesti - 1 + testimonials.length) % testimonials.length; updateTestiUI(); }
+        function setTesti(index) { currentTesti = index; updateTestiUI(); }
+
+        // Active Nav
+        const sections = document.querySelectorAll("section, footer, header");
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
